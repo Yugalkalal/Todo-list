@@ -1,0 +1,32 @@
+<div class="content-card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="text-align:center;">⏱️ Background Focus Configuration</h2>
+    
+    <!-- Time Setup Custom Panel -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; background: var(--bg-input); padding:1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border:1px solid var(--border)">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+            <label style="font-size:0.8rem; color:var(--text-muted); font-weight:bold;">Study Length (Minutes)</label>
+            <input type="number" ng-model="pomo.customStudyMin" ng-change="applyCustomTimes()" min="1" max="1440">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+            <label style="font-size:0.8rem; color:var(--text-muted); font-weight:bold;">Break Length (Minutes)</label>
+            <input type="number" ng-model="pomo.customBreakMin" ng-change="applyCustomTimes()" min="1" max="1440">
+        </div>
+    </div>
+
+    <!-- Active Runtime Block -->
+    <div style="text-align:center; padding: 1rem 0;">
+        <span style="background:var(--border); padding:4px 12px; border-radius:20px; font-size:0.85rem; font-weight:bold; color:var(--accent)">
+            ⚡ {{pomo.mode}} Mode Active
+        </span>
+        
+        <div style="font-size: 6rem; font-weight: 800; font-family: monospace; color: var(--text-primary); margin: 1rem 0; text-shadow: 0 0 25px var(--accent-glow);">
+            {{ (pomo.minutes < 10 ? '0' : '') + pomo.minutes }}:{{ (pomo.seconds < 10 ? '0' : '') + pomo.seconds }}
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <button ng-click="startGlobalTimer()" ng-if="!pomo.running" style="width:130px;">Start</button>
+            <button ng-click="pauseGlobalTimer()" ng-if="pomo.running" style="background: var(--border); color: #fff; width:130px;">Pause</button>
+            <button ng-click="resetGlobalTimer()" style="background: var(--danger); color: #fff; width:130px;">Reset</button>
+        </div>
+    </div>
+</div>

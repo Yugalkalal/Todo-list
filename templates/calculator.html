@@ -1,0 +1,35 @@
+<div class="content-card" style="display:flex; flex-direction:column; align-items:center;">
+    <h2 style="margin-bottom: 20px;">🧮 Hardware Processing Calculator</h2>
+    
+    <div class="calculator-shell">
+        <div class="calc-screen">{{display}}</div>
+        <div class="calc-grid">
+            <!-- Row 1 -->
+            <button ng-click="clear()" class="operator">C</button>
+            <button ng-click="press('÷')" class="operator">÷</button>
+            <button ng-click="press('×')" class="operator">×</button>
+            <button ng-click="press('-')" class="operator">-</button>
+            
+            <!-- Row 2 -->
+            <button ng-click="press(7)">7</button>
+            <button ng-click="press(8)">8</button>
+            <button ng-click="press(9)">9</button>
+            <button ng-click="press('+')" class="operator">+</button>
+            
+            <!-- Row 3 -->
+            <button ng-click="press(4)">4</button>
+            <button ng-click="press(5)">5</button>
+            <button ng-click="press(6)">6</button>
+            <button ng-click="press('.')" class="operator">.</button>
+            
+            <!-- Row 4 -->
+            <button ng-click="press(1)">1</button>
+            <button ng-click="press(2)">2</button>
+            <button ng-click="press(3)">3</button>
+            <button ng-click="press(0)">0</button>
+            
+            <!-- Row 5 (Equality Action maps standalone seamlessly across the base floor layout block) -->
+            <button ng-click="evaluate()" class="equals" style="grid-column: span 4; font-weight: bold;">=</button>
+        </div>
+    </div>
+</div>

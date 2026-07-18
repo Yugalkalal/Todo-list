@@ -1,0 +1,58 @@
+<div class="content-card">
+    <h2>🎯 Task Workspace Dashboard</h2>
+    
+    <!-- Unified Dynamic Card Deck Layout Container -->
+    <div class="task-deck">
+        <div class="task-item-card" ng-repeat="task in tasks">
+            <div class="task-meta-left">
+                <!-- Checkbox to handle inline toggling -->
+                <input type="checkbox" ng-model="task.completed" ng-change="saveToStorage()" style="width:18px; height:18px; cursor:pointer;">
+                <span class="task-title-txt" ng-style="task.completed && {'text-decoration':'line-through', 'color':'var(--text-muted)'}">
+                    {{task.name}}
+                </span>
+                <span class="tag-badge">{{task.category}}</span>
+                <span style="font-size:0.8rem; font-weight:bold;" ng-style="{'color': task.priority === 'High' ? 'var(--danger)' : (task.priority === 'Medium' ? 'orange' : 'green')}">
+                    {{task.priority}} Priority
+                </span>
+            </div>
+            
+            <div style="display:flex; gap:8px;">
+                <button ng-click="edTasks($index)" style="background:var(--border); color:#fff; padding:6px 12px; font-size:0.85rem;">Edit</button>
+                <button ng-click="delTasks($index)" style="background:var(--danger); color:#fff; padding:6px 12px; font-size:0.85rem;">Delete</button>
+            </div>
+        </div>
+        <div ng-if="tasks.length === 0" style="color:var(--text-muted); text-align:center; padding:20px;">No custom tasks available. Create one below!</div>
+    </div>
+
+    <br><hr style="border-color: var(--border); margin: 2rem 0;"><br>
+
+    <!-- Task Input Form -->
+    <form ng-submit="saveTask()" style="display: flex; flex-direction: column; gap: 15px; max-width: 500px;">
+        <input type="text" ng-model="tsk" placeholder="Describe your focus target item..." required>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div style="display:flex; flex-direction:column; gap:5px;">
+                <label style="font-size:0.8rem; color:var(--text-muted);">Priority Level</label>
+                <select ng-model="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+                <label style="font-size:0.8rem; color:var(--text-muted);">Work Category Space</label>
+                <div style="display:flex; gap:5px;">
+                    <select ng-model="category" ng-options="cat for cat in categories" style="flex:1;"></select>
+                    <button type="button" ng-click="addCustomCategory()" style="padding:0 10px;">+</button>
+                </div>
+            </div>
+        </div>
+
+        <input type="date" ng-model="date">
+        
+        <div style="display:flex; gap:10px;">
+            <input type="submit" value="{{isEditing ? 'Save Changes' : 'Append Card Item'}}" class="action-btn" style="flex:1;">
+            <button type="button" ng-if="isEditing" ng-click="cancelEdit()" style="background:transparent; border:1px solid var(--danger); color:var(--danger);">Cancel</button>
+        </div>
+    </form>
+</div>

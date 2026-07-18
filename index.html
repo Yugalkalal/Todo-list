@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html ng-app="hubApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Panel Architecture Layout</title>
+    <!-- AngularJS + Route CDN Stack Bundle -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    <script src="index.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Structural Navigation Sidebar Menu -->
+        <aside class="sidebar-panel">
+            <div class="sidebar-logo">⚡ NEXUS.OS</div>
+            
+            <!-- Onboarding Profile Title Header -->
+            <div class="user-profile-widget" style="padding: 12px 0; border-bottom: 1px solid var(--border); margin-top: -10px;">
+                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block;">Operator Workspace</span>
+                <h3 style="font-size: 1.15rem; color: #fff; font-weight: 700; margin-top: 2px; display: flex; align-items: center; justify-content: space-between;">
+                    Welcome, {{userName}}!
+                    <span ng-click="changeName()" style="cursor: pointer; font-size: 0.85rem; opacity: 0.6; padding-left: 5px;" title="Modify Identification Parameter">✏️</span>
+                </h3>
+            </div>
+            
+            <nav class="nav-group">
+                <a href="#!/todo" class="nav-link">🎯 Task Workspace</a>
+                <a href="#!/pomodoro" class="nav-link">⏱️ Focus Clock</a>
+                <a href="#!/calculator" class="nav-link">🧮 Hardware Calc</a>
+                <a href="#!/countdown" class="nav-link">⏳ Target Cards</a>
+            </nav>
+        </aside>
+
+        <!-- Viewport Module Shell Slot -->
+        <main class="content-viewport">
+            <div ng-view></div>
+        </main>
+    </div>
+
+</body>
+</html>

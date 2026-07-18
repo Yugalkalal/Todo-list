@@ -1,0 +1,28 @@
+<div class="content-card">
+    <h2>⏳ Multiple Tracking Targets Grid</h2>
+    
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 2rem;">
+        <input type="text" ng-model="inputTitle" placeholder="Milestone Name (e.g., Physics Midsem)" style="flex:2;">
+        <input type="date" ng-model="inputDate" style="flex:1;">
+        <input type="time" ng-model="inputTime" style="flex:1;">
+        <button ng-click="addCountdown()">Generate Card</button>
+    </div>
+
+    <div class="card-grid-container">
+        <div class="countdown-card" ng-repeat="card in countdowns">
+            <button ng-click="removeCard($index)" style="position:absolute; top:10px; right:10px; padding:2px 8px; background:transparent; color:var(--danger); font-size:0.85rem; border:none; cursor:pointer;">×</button>
+            <h4 style="font-size: 1.1rem; color:#fff; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;">{{card.title}}</h4>
+            
+            <div ng-if="!card.expired" class="time-counter-row">
+                <div class="unit-block"><span>{{card.days}}</span><label>Days</label></div>
+                <div class="unit-block"><span>{{card.hours}}</span><label>Hrs</label></div>
+                <div class="unit-block"><span>{{card.minutes}}</span><label>Mins</label></div>
+                <div class="unit-block"><span>{{card.seconds}}</span><label>Secs</label></div>
+            </div>
+            
+            <div ng-if="card.expired" style="color: var(--danger); font-weight: bold; margin-top: 15px; text-align: center; font-size:0.9rem;">
+                🚨 TARGET DEADLINE ARRIVED
+            </div>
+        </div>
+    </div>
+</div>
