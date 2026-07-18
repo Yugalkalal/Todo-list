@@ -12,7 +12,13 @@
                 </span>
                 <span class="tag-badge">{{task.category}}</span>
                 <span style="font-size:0.8rem; font-weight:bold;" ng-style="{'color': task.priority === 'High' ? 'var(--danger)' : (task.priority === 'Medium' ? 'orange' : 'green')}">
+
+                
                     {{task.priority}} Priority
+
+                    <span class="tag-badge" ng-style="task.completed && {'text-decoration':'line-through', 'color':'var(--text-muted)'}">
+                    {{date | date}}
+                
                 </span>
             </div>
             
