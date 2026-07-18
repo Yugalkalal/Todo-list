@@ -16,7 +16,9 @@
                 
                     {{task.priority}} Priority
 
-                    <span class="tag-badge" ng-style="task.completed && {'text-decoration':'line-through', 'color':'var(--text-muted)'}">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                     
+                    <span  class="tag-badge" ng-style="task.completed && {'text-decoration':'line-through', 'color':'var(--text-muted)'}">
                     {{date | date}}
                 
                 </span>
@@ -57,7 +59,7 @@
         <input type="date" ng-model="date">
         
         <div style="display:flex; gap:10px;">
-            <input type="submit" value="{{isEditing ? 'Save Changes' : 'Append Card Item'}}" class="action-btn" style="flex:1;">
+            <input type="submit" value="{{isEditing ? 'Save Changes' : 'Add Task'}}" class="action-btn" style="flex:1;">
             <button type="button" ng-if="isEditing" ng-click="cancelEdit()" style="background:transparent; border:1px solid var(--danger); color:var(--danger);">Cancel</button>
         </div>
     </form>

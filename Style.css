@@ -91,9 +91,11 @@ button:hover { filter: brightness(1.1); }
   justify-content: space-between;
   gap: 20px;
 }
-.task-meta-left { display: flex; align-items: center; gap: 15px; flex: 1; }
+.task-meta-left { display: flex; align-items: center; gap: 10px; flex: 1; }
 .task-title-txt { font-weight: 600; font-size: 1.05rem; color: #fff; transition: all 0.2s; }
 .tag-badge { background: var(--border); color: var(--accent); font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+
+
 
 /* Real Layout Calculator Engine Formatting Rules */
 .calculator-shell { max-width: 320px; background: #0d1117; border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid var(--border); }
